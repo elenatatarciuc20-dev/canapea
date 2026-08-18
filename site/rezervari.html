@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezervări Restaurant SMASH BRO București | Rezervă Masa Online</title>
+  <meta name="description" content="Rezervă masa la SMASH BRO, restaurant smash burgers în București. Completează formularul online – confirmare instantă prin SMS. Program Lun–Joi 11:00–23:00, Vin–Sâm 11:00–00:00.">
+  <meta name="keywords" content="rezervare restaurant bucuresti, rezerva masa burger bucuresti, smash bro rezervari, restaurant smash burger rezervare">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smashbro.ro/rezervari.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "SMASH BRO",
+    "hasMap": "https://maps.google.com/?q=Strada+Exemplu+1+Bucuresti",
+    "acceptsReservations": "True",
+    "reservationAction": {"@type": "ReserveAction", "target": "https://smashbro.ro/rezervari.html"}
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="announcement-bar">
+  🪑 Rezervă masa online – confirmare instantă prin SMS &nbsp;|&nbsp; Capacitate maximă 60 persoane
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">SMASH <span>BRO</span></a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Acasă</a></li>
+      <li><a href="menu.html">Meniu</a></li>
+      <li><a href="order.html">Comandă</a></li>
+      <li><a href="rezervari.html" class="active">Rezervări</a></li>
+      <li><a href="loyalty.html">Puncte</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="order.html" class="btn btn-primary btn-sm">Comandă Acum</a>
+      <button class="cart-btn" id="cartBtn">🛒 <span class="cart-count">0</span></button>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <nav>
+      <a href="index.html">Acasă</a>
+      <a href="menu.html">Meniu</a>
+      <a href="order.html">Comandă Online</a>
+      <a href="rezervari.html">Rezervări</a>
+      <a href="loyalty.html">Puncte Loialitate</a>
+    </nav>
+  </div>
+</nav>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Coșul Tău 🛒</h3>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</aside>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container">
+    <h1>Rezervă <span class="text-red">Masa</span></h1>
+    <p>Planifică o ieșire memorabilă. Completează formularul și primești confirmarea prin SMS în câteva minute.</p>
+  </div>
+</section>
+
+<section class="reservation-section">
+  <div class="container">
+
+    <div id="reservationView">
+      <div class="reservation-grid">
+
+        <!-- FORM -->
+        <div>
+          <form id="reservationForm" onsubmit="submitReservation(event)" novalidate>
+
+            <div class="checkout-box" style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;margin-bottom:24px">
+              <h3 style="font-size:1.6rem;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+                👤 Date de Contact
+              </h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="rezName">Nume și Prenume *</label>
+                  <input type="text" class="form-input" id="rezName" placeholder="Ion Popescu" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="rezPhone">Telefon *</label>
+                  <input type="tel" class="form-input" id="rezPhone" placeholder="+40 7XX XXX XXX" required autocomplete="tel">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rezEmail">Email (opțional)</label>
+                <input type="email" class="form-input" id="rezEmail" placeholder="email@exemplu.ro" autocomplete="email">
+              </div>
+            </div>
+
+            <div class="checkout-box" style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;margin-bottom:24px">
+              <h3 style="font-size:1.6rem;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+                📅 Detalii Rezervare
+              </h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="rezDate">Data *</label>
+                  <input type="date" class="form-input" id="rezDate" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="rezTime">Ora *</label>
+                  <select class="form-select" id="rezTime" required>
+                    <option value="">Alege ora</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Număr Persoane *</label>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:10px;margin-top:4px" id="persoaneBtns">
+                  <!-- Generated by JS -->
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rezOccasion">Ocazie specială</label>
+                <select class="form-select" id="rezOccasion">
+                  <option value="">Nicio ocazie specială</option>
+                  <option value="birthday">🎂 Zi de naștere</option>
+                  <option value="anniversary">💑 Aniversare</option>
+                  <option value="business">💼 Întâlnire de afaceri</option>
+                  <option value="friends">👫 Ieșire cu prietenii</option>
+                  <option value="other">Altă ocazie</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rezNotes">Cereri speciale / Alergii</label>
+                <textarea class="form-textarea" id="rezNotes" placeholder="Ex: scaun copil, meniu vegetarian, alergii, zona fumat/nefumat..."></textarea>
+              </div>
+            </div>
+
+            <div style="background:rgba(230,51,40,0.08);border:1px solid rgba(230,51,40,0.25);border-radius:var(--radius);padding:16px;margin-bottom:24px;font-size:0.85rem;color:var(--gray)">
+              ⚠️ <strong style="color:white">Politica de anulare:</strong> Rezervările pot fi anulate gratuit cu minim 2 ore înainte.
+              Rezervările de grup (8+ persoane) necesită anulare cu 24 ore înainte.
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">
+              🪑 Confirmă Rezervarea
+            </button>
+          </form>
+        </div>
+
+        <!-- INFO SIDEBAR -->
+        <div>
+          <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px">
+            <h3 style="font-size:1.5rem;margin-bottom:24px">📍 Locație & Program</h3>
+
+            <div class="map-placeholder" style="margin-bottom:24px">
+              <span style="font-size:3rem">🗺️</span>
+              <span>Google Maps</span>
+              <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Deschide în Maps</a>
+            </div>
+
+            <div style="margin-bottom:20px">
+              <p style="font-weight:700;margin-bottom:4px">Adresă</p>
+              <p style="color:var(--gray);font-size:0.9rem">Strada Exemplu Nr. 1<br>Sector 1, București 010000</p>
+            </div>
+
+            <div style="margin-bottom:20px">
+              <p style="font-weight:700;margin-bottom:4px">Telefon Rezervări</p>
+              <a href="tel:+40720000000" style="color:var(--red);font-size:0.9rem">+40 720 000 000</a>
+            </div>
+
+            <h4 style="font-size:1rem;margin-bottom:12px">Program</h4>
+            <table class="hours-table" id="hoursTableRez">
+              <tr><td>Luni – Joi</td><td>11:00 – 23:00</td></tr>
+              <tr><td>Vineri</td><td>11:00 – 00:00</td></tr>
+              <tr><td>Sâmbătă</td><td>11:00 – 00:00</td></tr>
+              <tr><td>Duminică</td><td>12:00 – 22:00</td></tr>
+            </table>
+          </div>
+
+          <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px">
+            <h3 style="font-size:1.5rem;margin-bottom:20px">🏠 Spații Disponibile</h3>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="background:var(--dark-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                  <span style="font-weight:700">Sală Principală</span>
+                  <span class="badge badge-green">Disponibil</span>
+                </div>
+                <p style="color:var(--gray);font-size:0.82rem">Capacitate: 40 persoane</p>
+              </div>
+              <div style="background:var(--dark-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                  <span style="font-weight:700">Terasă (sezon cald)</span>
+                  <span class="badge badge-dark">Sezonier</span>
+                </div>
+                <p style="color:var(--gray);font-size:0.82rem">Capacitate: 20 persoane</p>
+              </div>
+              <div style="background:var(--dark-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                  <span style="font-weight:700">Sală Privată</span>
+                  <span class="badge badge-gold">La cerere</span>
+                </div>
+                <p style="color:var(--gray);font-size:0.82rem">Capacitate: 15 persoane · Evenimente, corporate</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--red);border-radius:var(--radius-lg);padding:28px;text-align:center">
+            <div style="font-size:2rem;margin-bottom:8px">🎉</div>
+            <h3 style="font-size:1.4rem;margin-bottom:8px">Eveniment de Grup?</h3>
+            <p style="color:rgba(255,255,255,0.85);font-size:0.85rem;margin-bottom:16px">Pentru petreceri, corporate sau evenimente de 15+ persoane, contactează-ne direct pentru un meniu personalizat.</p>
+            <a href="tel:+40720000000" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center">Sună Acum</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div id="reservationSuccess" style="display:none;text-align:center;padding:80px 0">
+      <div class="success-icon">✓</div>
+      <h2 style="font-size:clamp(2.5rem,6vw,4rem);text-transform:uppercase;margin-bottom:16px">
+        Rezervare <span class="text-red">Confirmată!</span>
+      </h2>
+      <p style="color:var(--gray);font-size:1.05rem;max-width:500px;margin:0 auto 32px">
+        Rezervarea ta a fost primită! Vei primi un SMS de confirmare în câteva minute la numărul de telefon furnizat.
+      </p>
+      <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;max-width:420px;margin:0 auto 40px;text-align:left">
+        <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+          <div style="font-size:0.72rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Nr. Rezervare</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--red)" id="confNumber">#R-0001</div>
+        </div>
+        <div id="confDetails"></div>
+      </div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="index.html" class="btn btn-primary">Acasă</a>
+        <a href="menu.html" class="btn btn-outline-red">Vezi Meniu</a>
+        <button onclick="location.reload()" class="btn btn-dark">Altă Rezervare</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">SMASH <span>BRO</span></div>
+        <p class="footer-desc">Smash burgers artizanali în inima Bucureștiului.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">IG</a><a href="#" class="social-link">FB</a><a href="#" class="social-link">TK</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigare</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="menu.html">Meniu</a></li>
+          <li><a href="order.html">Comandă</a></li>
+          <li><a href="rezervari.html">Rezervări</a></li>
+          <li><a href="loyalty.html">Puncte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Program</h4>
+        <table class="hours-table">
+          <tr><td>Lun – Joi</td><td>11:00–23:00</td></tr>
+          <tr><td>Vin – Sâm</td><td>11:00–00:00</td></tr>
+          <tr><td>Duminică</td><td>12:00–22:00</td></tr>
+        </table>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <strong>Telefon</strong>
+          <a href="tel:+40720000000" style="color:var(--red)">+40 720 000 000</a>
+        </div>
+        <div class="footer-contact-item">
+          <strong>Email</strong>
+          <a href="mailto:hello@smashbro.ro" style="color:var(--red)">hello@smashbro.ro</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SMASH BRO. Toate drepturile rezervate.</p>
+      <div class="footer-bottom-links"><a href="#">Confidențialitate</a><a href="#">Termeni</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/menu-data.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  const TIME_SLOTS = ['11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00','22:30'];
+  const WEEKEND_SLOTS = [...TIME_SLOTS, '23:00','23:30'];
+  let selectedPersons = 2;
+
+  function initForm() {
+    // Set min date to today
+    const dateInput = document.getElementById('rezDate');
+    const today = new Date();
+    dateInput.min = today.toISOString().split('T')[0];
+    dateInput.value = today.toISOString().split('T')[0];
+
+    // Persons buttons
+    const persoaneBtns = document.getElementById('persoaneBtns');
+    for (let i = 1; i <= 12; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = i === 12 ? '12+' : i;
+      btn.style.cssText = `padding:10px;border-radius:var(--radius);border:1px solid var(--border);background:${i===2?'var(--red)':'var(--dark-secondary)'};color:${i===2?'white':'var(--gray)'};cursor:pointer;font-weight:700;font-size:0.9rem;transition:var(--transition)`;
+      btn.addEventListener('click', () => {
+        selectedPersons = i;
+        document.querySelectorAll('#persoaneBtns button').forEach(b => {
+          b.style.background = 'var(--dark-secondary)';
+          b.style.color = 'var(--gray)';
+          b.style.borderColor = 'var(--border)';
+        });
+        btn.style.background = 'var(--red)';
+        btn.style.color = 'white';
+        btn.style.borderColor = 'var(--red)';
+      });
+      persoaneBtns.appendChild(btn);
+    }
+
+    // Time slots
+    updateTimeSlots();
+    dateInput.addEventListener('change', updateTimeSlots);
+
+    // Highlight today in hours table
+    const days = ['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+    const today2 = days[new Date().getDay()];
+    document.querySelectorAll('.hours-table tr').forEach(tr => {
+      if (tr.cells[0] && tr.cells[0].textContent.includes(today2.substring(0,3))) tr.classList.add('today');
+    });
+  }
+
+  function updateTimeSlots() {
+    const dateVal = document.getElementById('rezDate').value;
+    const timeSelect = document.getElementById('rezTime');
+    const day = dateVal ? new Date(dateVal).getDay() : 0;
+    const slots = (day === 5 || day === 6) ? WEEKEND_SLOTS : TIME_SLOTS;
+    timeSelect.innerHTML = '<option value="">Alege ora</option>' +
+      slots.map(s => `<option value="${s}">${s}</option>`).join('');
+  }
+
+  function submitReservation(e) {
+    e.preventDefault();
+    const name = document.getElementById('rezName').value.trim();
+    const phone = document.getElementById('rezPhone').value.trim();
+    const date = document.getElementById('rezDate').value;
+    const time = document.getElementById('rezTime').value;
+
+    if (!name) { showToast('Completează numele!', 'error'); return; }
+    if (!phone) { showToast('Completează telefonul!', 'error'); return; }
+    if (!date) { showToast('Alege data!', 'error'); return; }
+    if (!time) { showToast('Alege ora!', 'error'); return; }
+
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = '⏳ Se procesează...';
+
+    setTimeout(() => {
+      const confNum = '#R-' + String(Math.floor(Math.random()*9000)+1000);
+      document.getElementById('confNumber').textContent = confNum;
+      const dateFormatted = new Date(date).toLocaleDateString('ro-RO', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+      const occasion = document.getElementById('rezOccasion');
+      const occasionText = occasion.value ? occasion.options[occasion.selectedIndex].text : '';
+      document.getElementById('confDetails').innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${[
+            ['👤 Nume', name],
+            ['📞 Telefon', phone],
+            ['📅 Data', dateFormatted],
+            ['⏰ Ora', time],
+            ['👥 Persoane', selectedPersons + (selectedPersons===12?'+':'')],
+            occasionText ? ['🎉 Ocazie', occasionText] : null
+          ].filter(Boolean).map(([l,v]) => `
+            <div style="display:flex;gap:12px;font-size:0.85rem">
+              <span style="color:var(--gray);min-width:100px">${l}</span>
+              <span style="font-weight:600">${v}</span>
+            </div>`).join('')}
+        </div>`;
+      document.getElementById('reservationView').style.display = 'none';
+      document.getElementById('reservationSuccess').style.display = 'block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }, 1500);
+  }
+
+  document.addEventListener('DOMContentLoaded', initForm);
+</script>
+</body>
+</html>

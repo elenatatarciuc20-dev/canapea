@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | SMASH BRO</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">SMASH <span>BRO</span></a>
+    <div style="font-size:0.82rem;color:var(--gray)">🔒 Admin Panel</div>
+    <a href="index.html" class="btn btn-dark btn-sm">← Înapoi la Site</a>
+  </div>
+</nav>
+
+<section class="admin-section">
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div id="adminLogin" class="admin-login">
+      <div style="text-align:center;margin-bottom:32px">
+        <div style="font-size:3rem;margin-bottom:12px">🔐</div>
+        <h2 style="font-size:2rem;margin-bottom:8px">Admin Panel</h2>
+        <p style="color:var(--gray);font-size:0.88rem">Autentifică-te pentru a gestiona produsele</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Parolă Admin</label>
+        <input type="password" class="form-input" id="adminPasswordInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPassword()">
+      </div>
+      <button class="btn btn-primary" onclick="checkPassword()" style="width:100%;justify-content:center">
+        Intră în Admin
+      </button>
+      <p style="color:var(--gray);font-size:0.75rem;text-align:center;margin-top:16px">Parola implicită: <code style="color:var(--red)">smashbro2024</code><br>Schimb-o din codul JS al paginii.</p>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="admin-panel">
+
+      <!-- Stats bar -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:40px">
+        <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+          <div style="color:var(--gray);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Total Produse</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red)" id="statProducts">23</div>
+        </div>
+        <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+          <div style="color:var(--gray);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Categorii</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red)">4</div>
+        </div>
+        <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+          <div style="color:var(--gray);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Preț Minim</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red)" id="statMin">-</div>
+        </div>
+        <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+          <div style="color:var(--gray);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Preț Maxim</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red)" id="statMax">-</div>
+        </div>
+        <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+          <div style="color:var(--gray);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Modificări Salvate</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red)" id="statEdited">0</div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="admin-toolbar">
+        <div>
+          <h2 style="font-size:2rem;margin-bottom:4px">Gestionare Produse</h2>
+          <p style="color:var(--gray);font-size:0.85rem">Editează produsele, prețurile și imaginile. Modificările se salvează local instant.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <select class="form-select" id="adminCategoryFilter" onchange="renderAdminTable()" style="width:auto">
+            <option value="all">Toate categoriile</option>
+            <option value="burgers">🍔 Burgers</option>
+            <option value="fries">🍟 Fries</option>
+            <option value="drinks">🥤 Băuturi</option>
+            <option value="desserts">🍫 Deserturi</option>
+          </select>
+          <button class="btn btn-dark" onclick="resetAllProducts()">↺ Resetează Tot</button>
+          <button class="btn btn-primary" onclick="exportMenu()">⬇ Export JSON</button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="admin-table-container">
+        <table id="adminTable">
+          <thead>
+            <tr>
+              <th>Imagine</th>
+              <th>Produs</th>
+              <th>Categorie</th>
+              <th>Preț (RON)</th>
+              <th>Badge</th>
+              <th>Calorii</th>
+              <th>Acțiuni</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Restore note -->
+      <div style="margin-top:24px;background:rgba(230,51,40,0.08);border:1px solid rgba(230,51,40,0.2);border-radius:var(--radius);padding:16px;font-size:0.82rem;color:var(--gray)">
+        💡 <strong style="color:white">Nota:</strong> Modificările sunt salvate în localStorage al browserului și se aplică imediat pe site.
+        Pentru producție, conectați la un backend/CMS. URL imagini: folosiți link-uri directe (Unsplash, Cloudinary, CDN propriu).
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Editează Produs</h3>
+      <button onclick="closeModal()" style="background:none;border:none;color:var(--gray);font-size:1.4rem;cursor:pointer">✕</button>
+    </div>
+    <form id="editForm" onsubmit="saveProduct(event)">
+      <input type="hidden" id="editId">
+      <input type="hidden" id="editCategory">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+        <img id="editPreviewImg" src="" alt="Preview" style="width:100%;height:120px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--border)">
+        <div>
+          <div class="form-group">
+            <label class="form-label">URL Imagine</label>
+            <input type="url" class="form-input" id="editImage" placeholder="https://..." oninput="previewImage(this.value)" style="font-size:0.8rem">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nume Produs *</label>
+        <input type="text" class="form-input" id="editName" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descriere *</label>
+        <textarea class="form-textarea" id="editDescription" required style="min-height:90px"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Preț (RON) *</label>
+          <input type="number" class="form-input" id="editPrice" min="1" max="500" step="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Calorii</label>
+          <input type="number" class="form-input" id="editCalories" min="0" max="5000" step="10">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Badge (opțional)</label>
+          <input type="text" class="form-input" id="editBadge" placeholder="Ex: BESTSELLER, NEW, VEGAN...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tip Badge</label>
+          <select class="form-select" id="editBadgeType">
+            <option value="red">Roșu (red)</option>
+            <option value="gold">Auriu (gold)</option>
+            <option value="green">Verde (green)</option>
+            <option value="dark">Gri (dark)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Alergeni</label>
+        <input type="text" class="form-input" id="editAllergens" placeholder="Ex: Gluten, Lactate, Ouă">
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center">💾 Salvează</button>
+        <button type="button" onclick="closeModal()" class="btn btn-dark" style="flex:0 0 auto">Anulează</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Adaugă Produs Nou</h3>
+      <button onclick="closeAddModal()" style="background:none;border:none;color:var(--gray);font-size:1.4rem;cursor:pointer">✕</button>
+    </div>
+    <form id="addForm" onsubmit="addProduct(event)">
+      <div class="form-group">
+        <label class="form-label">Categorie *</label>
+        <select class="form-select" id="addCategorySelect" required>
+          <option value="burgers">🍔 Burgers</option>
+          <option value="fries">🍟 Fries</option>
+          <option value="drinks">🥤 Băuturi</option>
+          <option value="desserts">🍫 Deserturi</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nume Produs *</label>
+        <input type="text" class="form-input" id="addName" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descriere *</label>
+        <textarea class="form-textarea" id="addDescription" required style="min-height:80px"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Preț (RON) *</label>
+          <input type="number" class="form-input" id="addPrice" min="1" max="500" step="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Calorii</label>
+          <input type="number" class="form-input" id="addCalories" min="0" placeholder="Ex: 650">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL Imagine</label>
+        <input type="url" class="form-input" id="addImage" placeholder="https://images.unsplash.com/...">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Badge</label>
+          <input type="text" class="form-input" id="addBadge" placeholder="Ex: NEW, HOT...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tip Badge</label>
+          <select class="form-select" id="addBadgeType">
+            <option value="red">Roșu</option>
+            <option value="gold">Auriu</option>
+            <option value="green">Verde</option>
+            <option value="dark">Gri</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Alergeni</label>
+        <input type="text" class="form-input" id="addAllergens" placeholder="Ex: Gluten, Lactate">
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center">+ Adaugă Produs</button>
+        <button type="button" onclick="closeAddModal()" class="btn btn-dark">Anulează</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/menu-data.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  const ADMIN_PASSWORD = 'smashbro2024';
+  let editingId = null;
+  let editingCategory = null;
+
+  function checkPassword() {
+    const input = document.getElementById('adminPasswordInput');
+    if (input.value === ADMIN_PASSWORD) {
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminPanel').classList.add('active');
+      renderAdminTable();
+      updateStats();
+      showToast('Bine ai venit, Admin! 🔐', 'success');
+    } else {
+      showToast('Parolă incorectă!', 'error');
+      input.style.borderColor = 'var(--red)';
+      setTimeout(() => input.style.borderColor = '', 1000);
+    }
+  }
+
+  function renderAdminTable() {
+    const filter = document.getElementById('adminCategoryFilter').value;
+    const all = getAllProducts();
+    const products = filter === 'all' ? all : all.filter(p => p.category === filter);
+    const tbody = document.getElementById('adminTableBody');
+    const catLabels = { burgers:'🍔 Burger', fries:'🍟 Fries', drinks:'🥤 Băuturi', desserts:'🍫 Desert' };
+
+    tbody.innerHTML = products.map(p => `
+      <tr>
+        <td><img src="${p.image}" alt="${p.name}" class="admin-product-img" onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=100&q=50'"></td>
+        <td>
+          <div style="font-weight:700">${p.name}</div>
+          <div style="color:var(--gray);font-size:0.78rem;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.description}</div>
+        </td>
+        <td><span class="badge badge-dark">${catLabels[p.category]||p.category}</span></td>
+        <td><span style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--red)">${p.price}</span> RON</td>
+        <td>${p.badge ? `<span class="badge badge-${p.badgeType||'red'}">${p.badge}</span>` : '<span style="color:var(--gray)">—</span>'}</td>
+        <td style="color:var(--gray)">${p.calories||'—'} kcal</td>
+        <td>
+          <div class="admin-actions">
+            <button class="btn btn-dark btn-sm" onclick="openEdit('${p.id}','${p.category}')">✏️ Editează</button>
+            <button class="btn btn-sm" style="background:rgba(230,51,40,0.15);color:var(--red);border:1px solid rgba(230,51,40,0.3)" onclick="deleteProduct('${p.id}','${p.category}')">🗑</button>
+          </div>
+        </td>
+      </tr>`).join('');
+
+    updateStats();
+  }
+
+  function updateStats() {
+    const all = getAllProducts();
+    document.getElementById('statProducts').textContent = all.length;
+    document.getElementById('statMin').textContent = Math.min(...all.map(p=>p.price)) + ' RON';
+    document.getElementById('statMax').textContent = Math.max(...all.map(p=>p.price)) + ' RON';
+    const menu = getMenu();
+    const isModified = JSON.stringify(menu) !== JSON.stringify(DEFAULT_MENU);
+    document.getElementById('statEdited').textContent = isModified ? '✓' : '0';
+  }
+
+  function openEdit(id, category) {
+    const product = getProductById(id);
+    if (!product) return;
+    editingId = id;
+    editingCategory = category;
+    document.getElementById('editId').value = id;
+    document.getElementById('editCategory').value = category;
+    document.getElementById('editName').value = product.name;
+    document.getElementById('editDescription').value = product.description;
+    document.getElementById('editPrice').value = product.price;
+    document.getElementById('editCalories').value = product.calories || '';
+    document.getElementById('editImage').value = product.image;
+    document.getElementById('editBadge').value = product.badge || '';
+    document.getElementById('editBadgeType').value = product.badgeType || 'red';
+    document.getElementById('editAllergens').value = product.allergens || '';
+    document.getElementById('editPreviewImg').src = product.image;
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function previewImage(url) {
+    if (url) document.getElementById('editPreviewImg').src = url;
+  }
+
+  function closeModal() { document.getElementById('editModal').classList.remove('open'); }
+  function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+
+  function saveProduct(e) {
+    e.preventDefault();
+    const menu = getMenu();
+    const category = document.getElementById('editCategory').value;
+    const id = document.getElementById('editId').value;
+    const idx = menu[category].findIndex(p => p.id === id);
+    if (idx === -1) { showToast('Produsul nu a fost găsit!', 'error'); return; }
+
+    menu[category][idx] = {
+      ...menu[category][idx],
+      name: document.getElementById('editName').value.trim(),
+      description: document.getElementById('editDescription').value.trim(),
+      price: parseInt(document.getElementById('editPrice').value),
+      calories: parseInt(document.getElementById('editCalories').value) || 0,
+      image: document.getElementById('editImage').value.trim(),
+      badge: document.getElementById('editBadge').value.trim() || null,
+      badgeType: document.getElementById('editBadgeType').value,
+      allergens: document.getElementById('editAllergens').value.trim()
+    };
+
+    localStorage.setItem('smashbro_menu', JSON.stringify(menu));
+    closeModal();
+    renderAdminTable();
+    showToast('Produs actualizat cu succes! ✓', 'success');
+  }
+
+  function addProduct(e) {
+    e.preventDefault();
+    const menu = getMenu();
+    const category = document.getElementById('addCategorySelect').value;
+    const newId = category.charAt(0) + Date.now();
+    const product = {
+      id: newId,
+      name: document.getElementById('addName').value.trim(),
+      description: document.getElementById('addDescription').value.trim(),
+      price: parseInt(document.getElementById('addPrice').value),
+      calories: parseInt(document.getElementById('addCalories').value) || 0,
+      image: document.getElementById('addImage').value.trim() || 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+      badge: document.getElementById('addBadge').value.trim() || null,
+      badgeType: document.getElementById('addBadgeType').value,
+      allergens: document.getElementById('addAllergens').value.trim() || '-'
+    };
+    menu[category].push(product);
+    localStorage.setItem('smashbro_menu', JSON.stringify(menu));
+    closeAddModal();
+    document.getElementById('addForm').reset();
+    renderAdminTable();
+    showToast('Produs adăugat cu succes! ✓', 'success');
+  }
+
+  function deleteProduct(id, category) {
+    if (!confirm(`Ești sigur că vrei să ștergi acest produs?`)) return;
+    const menu = getMenu();
+    menu[category] = menu[category].filter(p => p.id !== id);
+    localStorage.setItem('smashbro_menu', JSON.stringify(menu));
+    renderAdminTable();
+    showToast('Produs șters.', 'info');
+  }
+
+  function resetAllProducts() {
+    if (!confirm('Ești sigur? Toate modificările vor fi pierdute și meniul va reveni la valorile implicite.')) return;
+    localStorage.removeItem('smashbro_menu');
+    renderAdminTable();
+    showToast('Meniul a fost resetat la valorile implicite.', 'info');
+  }
+
+  function exportMenu() {
+    const menu = getMenu();
+    const blob = new Blob([JSON.stringify(menu, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'smashbro_menu.json';
+    a.click();
+    showToast('Meniu exportat!', 'success');
+  }
+
+  // Add button in toolbar (inserted after DOM ready)
+  document.addEventListener('DOMContentLoaded', () => {
+    const toolbar = document.querySelector('.admin-toolbar div:last-child');
+    if (toolbar) {
+      const addBtn = document.createElement('button');
+      addBtn.className = 'btn btn-primary';
+      addBtn.textContent = '+ Produs Nou';
+      addBtn.onclick = () => document.getElementById('addModal').classList.add('open');
+      toolbar.prepend(addBtn);
+    }
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) { closeModal(); closeAddModal(); } });
+    });
+    // Enter key for login
+    document.getElementById('adminPasswordInput')?.focus();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Homepage – prioritate maximă -->
+  <url>
+    <loc>https://smashbro.ro/</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80</image:loc>
+      <image:title>SMASH BRO – Smash Burgers la Reducere București &amp; Ilfov</image:title>
+      <image:caption>Restaurant smash burgers artizanali în București. Livrare rapidă, reduceri exclusive.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Oferte & Reduceri + Delivery – pagina SEO principală pentru discounturi -->
+  <url>
+    <loc>https://smashbro.ro/oferte.html</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80</image:loc>
+      <image:title>Burgeri la Reducere &amp; Delivery București – Cod SMASH10</image:title>
+      <image:caption>Oferte exclusive la smash burgers. Livrare gratuită peste 150 RON în București și Ilfov.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Meniu – prioritate ridicată -->
+  <url>
+    <loc>https://smashbro.ro/menu.html</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80</image:loc>
+      <image:title>Meniu Burgeri la Reducere SMASH BRO București</image:title>
+      <image:caption>10 sortimente de smash burgers artizanali, fries, băuturi și deserturi.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Comandă Online – conversie directă -->
+  <url>
+    <loc>https://smashbro.ro/order.html</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80</image:loc>
+      <image:title>Comandă Burgeri la Reducere Online – SMASH BRO București</image:title>
+      <image:caption>Comandă smash burgers online cu reducere. Cod SMASH10 = -10%. Livrare în 30 minute.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Rezervări -->
+  <url>
+    <loc>https://smashbro.ro/rezervari.html</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Program Loialitate -->
+  <url>
+    <loc>https://smashbro.ro/loyalty.html</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

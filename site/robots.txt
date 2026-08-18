@@ -1,0 +1,125 @@
+# ============================================================
+# robots.txt – SMASH BRO | smashbro.ro
+# Restaurant smash burgers – București & Ilfov
+# Ultima actualizare: 2026-05-22
+# ============================================================
+
+# ------------------------------------------------------------
+# GOOGLEBOT – acces complet la toate paginile publice
+# (CSS + JS trebuie să fie accesibile pentru randare corectă)
+# ------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /*.json$
+
+# ------------------------------------------------------------
+# GOOGLEBOT-IMAGE – indexare imagini burgeri
+# ------------------------------------------------------------
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /css/
+Disallow: /admin/
+
+# ------------------------------------------------------------
+# BINGBOT (Microsoft) – acces complet
+# ------------------------------------------------------------
+User-agent: Bingbot
+Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /*.json$
+Crawl-delay: 1
+
+# ------------------------------------------------------------
+# YANDEX – acces complet
+# ------------------------------------------------------------
+User-agent: Yandex
+Allow: /
+Disallow: /admin.html
+Disallow: /admin/
+Crawl-delay: 2
+
+# ------------------------------------------------------------
+# TOATE CELELALTE BOTURI – reguli generale
+# ------------------------------------------------------------
+User-agent: *
+Allow: /
+Allow: /menu.html
+Allow: /order.html
+Allow: /oferte.html
+Allow: /rezervari.html
+Allow: /loyalty.html
+Allow: /css/
+Allow: /images/
+
+# Pagini private / panel administrare
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /panel/
+
+# Fișiere de configurare și date interne
+Disallow: /*.json$
+Disallow: /*.log$
+Disallow: /*.env$
+Disallow: /.git/
+Disallow: /node_modules/
+
+# Nu blocat: /js/ – Googlebot are nevoie de JS pentru randare
+
+Crawl-delay: 2
+
+# ------------------------------------------------------------
+# BOTURI AGRESIVE / SPAM – blocat complet
+# (consumă bandwidth fără beneficiu SEO)
+# ------------------------------------------------------------
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: serpstatbot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+# ------------------------------------------------------------
+# SITEMAP – trimite Google la harta completă a site-ului
+# ------------------------------------------------------------
+Sitemap: https://smashbro.ro/sitemap.xml

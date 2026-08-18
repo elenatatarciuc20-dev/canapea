@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Loialitate SMASH BRO | Puncte, Reduceri și Beneficii VIP</title>
+  <meta name="description" content="Câștigă puncte la fiecare comandă SMASH BRO. Deblochează reduceri de 5%, 10% sau 15% și livrare gratuită la nivelul Gold. Înregistrează-te gratuit!">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smashbro.ro/loyalty.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="announcement-bar">
+  ⭐ Câștigă 1 punct pentru fiecare leu cheltuit &nbsp;|&nbsp; Reduceri de până la 15% + livrare gratuită la Gold
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">SMASH <span>BRO</span></a>
+    <ul class="navbar-nav">
+      <li><a href="index.html">Acasă</a></li>
+      <li><a href="menu.html">Meniu</a></li>
+      <li><a href="order.html">Comandă</a></li>
+      <li><a href="rezervari.html">Rezervări</a></li>
+      <li><a href="loyalty.html" class="active">Puncte</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="order.html" class="btn btn-primary btn-sm">Comandă Acum</a>
+      <button class="cart-btn" id="cartBtn">🛒 <span class="cart-count">0</span></button>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <nav>
+      <a href="index.html">Acasă</a>
+      <a href="menu.html">Meniu</a>
+      <a href="order.html">Comandă Online</a>
+      <a href="rezervari.html">Rezervări</a>
+      <a href="loyalty.html">Puncte Loialitate</a>
+    </nav>
+  </div>
+</nav>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Coșul Tău 🛒</h3><button class="cart-close" id="cartClose">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</aside>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container">
+    <h1>Programul de <span class="text-red">Loialitate</span></h1>
+    <p>Cu cât comanzi mai mult, cu atât câștigai mai mult. Simplu, transparent, generos.</p>
+  </div>
+</section>
+
+<section class="loyalty-dashboard">
+  <div class="container">
+
+    <!-- LOGGED OUT STATE -->
+    <div id="loggedOutView">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;max-width:960px;margin:0 auto">
+
+        <div>
+          <h2 class="section-title" style="margin-bottom:16px">Înregistrează-te<br><span class="text-red">Gratuit</span></h2>
+          <p style="color:var(--gray);line-height:1.8;margin-bottom:32px">
+            Creează-ți contul în 30 de secunde și începi imediat să câștigai puncte.
+            Nu există costuri ascunse, nu expiră punctele, nu există capcane.
+          </p>
+
+          <form id="registerForm" onsubmit="registerUser(event)" novalidate>
+            <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px">
+              <div class="form-group">
+                <label class="form-label" for="regName">Nume Complet *</label>
+                <input type="text" class="form-input" id="regName" placeholder="Ion Popescu" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regEmail">Email *</label>
+                <input type="email" class="form-input" id="regEmail" placeholder="email@exemplu.ro" required autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regPhone">Telefon</label>
+                <input type="tel" class="form-input" id="regPhone" placeholder="+40 7XX XXX XXX" autocomplete="tel">
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:20px">
+                <input type="checkbox" id="regTerms" style="margin-top:3px;accent-color:var(--red)" required>
+                <label for="regTerms" style="font-size:0.82rem;color:var(--gray);cursor:pointer">
+                  Sunt de acord cu <a href="#" style="color:var(--red)">Termenii și Condițiile</a> și
+                  <a href="#" style="color:var(--red)">Politica de Confidențialitate</a>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+                ⭐ Creează Cont Gratuit
+              </button>
+            </div>
+          </form>
+
+          <p style="color:var(--gray);font-size:0.82rem;text-align:center;margin-top:16px">
+            Ai deja cont? <button onclick="loginDemo()" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:0.82rem;font-weight:700">Intră în cont</button>
+          </p>
+        </div>
+
+        <div>
+          <div style="background:linear-gradient(135deg,var(--red-dark),var(--red));border-radius:var(--radius-lg);padding:40px;margin-bottom:24px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-20%;right:-10%;width:250px;height:250px;background:rgba(255,255,255,0.07);border-radius:50%"></div>
+            <div style="font-size:3rem;margin-bottom:16px">⭐</div>
+            <h3 style="font-size:2rem;margin-bottom:8px">Beneficii Instant</h3>
+            <p style="color:rgba(255,255,255,0.8);font-size:0.9rem;margin-bottom:20px">De la primul punct câștigat</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+              <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem"><span>✓</span> 5% reducere la prima comandă după înregistrare</li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem"><span>✓</span> 1 punct = 1 RON cheltuit</li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem"><span>✓</span> Surpriză de ziua ta</li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem"><span>✓</span> Acces la oferte exclusive</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px">
+            <h4 style="font-size:1rem;margin-bottom:16px">Cum funcționează?</h4>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <div style="width:32px;height:32px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0">1</div>
+                <div><p style="font-weight:700;font-size:0.9rem;margin-bottom:2px">Creează-ți contul</p><p style="color:var(--gray);font-size:0.82rem">30 secunde, gratuit</p></div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <div style="width:32px;height:32px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0">2</div>
+                <div><p style="font-weight:700;font-size:0.9rem;margin-bottom:2px">Comandă și câștigă puncte</p><p style="color:var(--gray);font-size:0.82rem">1 RON = 1 punct automat</p></div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <div style="width:32px;height:32px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;flex-shrink:0">3</div>
+                <div><p style="font-weight:700;font-size:0.9rem;margin-bottom:2px">Deblochează reduceri</p><p style="color:var(--gray);font-size:0.82rem">Reducerea se aplică automat</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGGED IN STATE -->
+    <div id="loggedInView" style="display:none">
+
+      <!-- Points card -->
+      <div class="loyalty-card-main">
+        <div style="position:relative;z-index:1">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+            <div>
+              <p style="color:rgba(255,255,255,0.7);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Punctele Tale</p>
+              <div class="loyalty-points-display" id="userPointsDisplay">0</div>
+              <p style="color:rgba(255,255,255,0.8);font-size:0.9rem" id="userPointsLabel">puncte loialitate</p>
+            </div>
+            <div style="text-align:right">
+              <p style="color:rgba(255,255,255,0.7);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Nivel</p>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem" id="userTierDisplay">Bronze</div>
+              <div id="userTierIcon" style="font-size:2rem">🥉</div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:rgba(255,255,255,0.7);margin-bottom:6px">
+              <span id="progressLabel">Progres spre Silver</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="loyalty-progress-bar">
+              <div class="loyalty-progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+            <p style="color:rgba(255,255,255,0.7);font-size:0.78rem;margin-top:6px" id="progressNote"></p>
+          </div>
+
+          <div style="display:flex;gap:24px;margin-top:28px;flex-wrap:wrap">
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem" id="userDiscountDisplay">5%</div>
+              <div style="color:rgba(255,255,255,0.7);font-size:0.75rem;text-transform:uppercase">Reducere Actuală</div>
+            </div>
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem" id="userOrdersDisplay">0</div>
+              <div style="color:rgba(255,255,255,0.7);font-size:0.75rem;text-transform:uppercase">Comenzi Totale</div>
+            </div>
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem" id="userDeliveryDisplay">10 RON</div>
+              <div style="color:rgba(255,255,255,0.7);font-size:0.75rem;text-transform:uppercase">Cost Livrare</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+            <a href="order.html" class="btn btn-secondary btn-sm">Comandă Acum</a>
+            <button onclick="logoutUser()" class="btn btn-sm" style="background:rgba(0,0,0,0.3);color:white;border:1px solid rgba(255,255,255,0.3)">Ieși din cont</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo add points -->
+      <div style="background:var(--dark);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:48px">
+        <h3 style="font-size:1.3rem;margin-bottom:16px">🧪 Simulare Câștig Puncte (Demo)</h3>
+        <p style="color:var(--gray);font-size:0.85rem;margin-bottom:16px">Testează sistemul de puncte adăugând manual puncte (în producție, punctele se adaugă automat după fiecare comandă).</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button onclick="addDemoPoints(50)" class="btn btn-dark btn-sm">+50 puncte (comandă 50 RON)</button>
+          <button onclick="addDemoPoints(100)" class="btn btn-dark btn-sm">+100 puncte (comandă 100 RON)</button>
+          <button onclick="addDemoPoints(200)" class="btn btn-dark btn-sm">+200 puncte (comandă 200 RON)</button>
+        </div>
+      </div>
+
+      <!-- Tier cards -->
+      <h2 class="section-title" style="margin-bottom:8px">Niveluri de <span class="text-red">Loialitate</span></h2>
+      <p class="section-subtitle">Avansează în nivel cu fiecare comandă și deblochează beneficii tot mai generoase.</p>
+      <div class="loyalty-tiers">
+        <div class="tier-card bronze" id="tierBronze">
+          <div class="tier-icon">🥉</div>
+          <h3 class="tier-name">Bronze</h3>
+          <p class="tier-points">0 – 499 puncte</p>
+          <div class="tier-discount">5%</div>
+          <p style="color:var(--gray);font-size:0.8rem">reducere la orice comandă</p>
+          <ul class="tier-perks">
+            <li>✓ 5% reducere permanentă</li>
+            <li>✓ Oferte exclusive membre</li>
+            <li>✓ Birthday surprise</li>
+            <li>✓ Acces newsletter VIP</li>
+          </ul>
+        </div>
+        <div class="tier-card silver" id="tierSilver">
+          <div class="tier-icon">🥈</div>
+          <h3 class="tier-name">Silver</h3>
+          <p class="tier-points">500 – 999 puncte</p>
+          <div class="tier-discount">10%</div>
+          <p style="color:var(--gray);font-size:0.8rem">reducere la orice comandă</p>
+          <ul class="tier-perks">
+            <li>✓ 10% reducere permanentă</li>
+            <li>✓ Prioritate la livrare</li>
+            <li>✓ Early access produse noi</li>
+            <li>✓ Birthday free dessert</li>
+            <li>✓ Double points weekend</li>
+          </ul>
+        </div>
+        <div class="tier-card gold" id="tierGold">
+          <div class="tier-icon">🥇</div>
+          <h3 class="tier-name">Gold</h3>
+          <p class="tier-points">1000+ puncte</p>
+          <div class="tier-discount">15%</div>
+          <p style="color:var(--gray);font-size:0.8rem">reducere + livrare gratuită mereu</p>
+          <ul class="tier-perks">
+            <li>✓ 15% reducere permanentă</li>
+            <li>✓ Livrare <strong>GRATUITĂ</strong> mereu</li>
+            <li>✓ Burger gratuit lunar</li>
+            <li>✓ Invitații la evenimente exclusive</li>
+            <li>✓ Linie directă cu managerul</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:80px 0;background:var(--dark)">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:48px">Întrebări <span class="text-red">Frecvente</span></h2>
+    <div style="max-width:760px;display:flex;flex-direction:column;gap:0">
+      <div class="faq-item" style="border-bottom:1px solid var(--border)">
+        <button onclick="toggleFaq(this)" style="width:100%;background:none;border:none;color:white;text-align:left;padding:20px 0;font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+          Cum câștig puncte? <span class="faq-arrow" style="color:var(--red);font-size:1.2rem;transition:transform 0.3s">+</span>
+        </button>
+        <div class="faq-content" style="display:none;padding-bottom:16px;color:var(--gray);font-size:0.88rem;line-height:1.7">
+          Câștigii automat 1 punct pentru fiecare RON cheltuit la SMASH BRO, indiferent de canalul de comandă (site, restaurant). Punctele se adaugă în câteva minute după confirmarea comenzii.
+        </div>
+      </div>
+      <div class="faq-item" style="border-bottom:1px solid var(--border)">
+        <button onclick="toggleFaq(this)" style="width:100%;background:none;border:none;color:white;text-align:left;padding:20px 0;font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+          Expiră punctele? <span class="faq-arrow" style="color:var(--red);font-size:1.2rem;transition:transform 0.3s">+</span>
+        </button>
+        <div class="faq-content" style="display:none;padding-bottom:16px;color:var(--gray);font-size:0.88rem;line-height:1.7">
+          Punctele nu expiră atâta timp cât plasezi cel puțin o comandă în ultimele 12 luni. Dacă nu ai activitate timp de 12 luni, punctele se resetează.
+        </div>
+      </div>
+      <div class="faq-item" style="border-bottom:1px solid var(--border)">
+        <button onclick="toggleFaq(this)" style="width:100%;background:none;border:none;color:white;text-align:left;padding:20px 0;font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+          Cum se aplică reducerea? <span class="faq-arrow" style="color:var(--red);font-size:1.2rem;transition:transform 0.3s">+</span>
+        </button>
+        <div class="faq-content" style="display:none;padding-bottom:16px;color:var(--gray);font-size:0.88rem;line-height:1.7">
+          Reducerea se aplică automat la finalizarea comenzii, fără să fie nevoie să introduci un cod. Sistemul îți recunoaște nivelul și aplică procentul corespunzător.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button onclick="toggleFaq(this)" style="width:100%;background:none;border:none;color:white;text-align:left;padding:20px 0;font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+          Pot combina reducerea cu un cod promoțional? <span class="faq-arrow" style="color:var(--red);font-size:1.2rem;transition:transform 0.3s">+</span>
+        </button>
+        <div class="faq-content" style="display:none;padding-bottom:16px;color:var(--gray);font-size:0.88rem;line-height:1.7">
+          Da! Reducerea de loialitate se cumulează cu codurile promoționale, cu excepția campaniilor speciale care specifică altfel.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">SMASH <span>BRO</span></div>
+        <p class="footer-desc">Smash burgers artizanali în inima Bucureștiului.</p>
+        <div class="footer-social"><a href="#" class="social-link">IG</a><a href="#" class="social-link">FB</a><a href="#" class="social-link">TK</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigare</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="menu.html">Meniu</a></li>
+          <li><a href="order.html">Comandă</a></li>
+          <li><a href="rezervari.html">Rezervări</a></li>
+          <li><a href="loyalty.html">Puncte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Program</h4>
+        <table class="hours-table">
+          <tr><td>Lun – Joi</td><td>11:00–23:00</td></tr>
+          <tr><td>Vin – Sâm</td><td>11:00–00:00</td></tr>
+          <tr><td>Duminică</td><td>12:00–22:00</td></tr>
+        </table>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <strong>Telefon</strong>
+          <a href="tel:+40720000000" style="color:var(--red)">+40 720 000 000</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SMASH BRO. Toate drepturile rezervate.</p>
+      <div class="footer-bottom-links"><a href="#">Confidențialitate</a><a href="#">Termeni</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/menu-data.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  function registerUser(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    const terms = document.getElementById('regTerms').checked;
+    if (!name || !email) { showToast('Completează câmpurile obligatorii!', 'error'); return; }
+    if (!terms) { showToast('Acceptă termenii și condițiile!', 'error'); return; }
+    User.register(name, email, phone);
+    showToast(`Bun venit, ${name}! Ai câștigat 50 puncte bonus! 🎉`, 'success');
+    // give 50 welcome bonus points
+    User.addPoints(50);
+    renderDashboard();
+  }
+
+  function loginDemo() {
+    let user = User.get();
+    if (!user) { user = User.register('Demo User', 'demo@smashbro.ro', '+40720000000'); User.addPoints(150); }
+    renderDashboard();
+    showToast('Ai intrat în cont!', 'success');
+  }
+
+  function logoutUser() {
+    localStorage.removeItem('smashbro_user');
+    document.getElementById('loggedInView').style.display = 'none';
+    document.getElementById('loggedOutView').style.display = 'block';
+    showToast('Ai ieșit din cont.', 'info');
+  }
+
+  function addDemoPoints(pts) {
+    User.addPoints(pts);
+    renderDashboard();
+    showToast(`+${pts} puncte adăugate! 🌟`, 'success');
+  }
+
+  function renderDashboard() {
+    const user = User.get();
+    if (!user) return;
+    document.getElementById('loggedOutView').style.display = 'none';
+    document.getElementById('loggedInView').style.display = 'block';
+
+    document.getElementById('userPointsDisplay').textContent = user.points.toLocaleString('ro-RO');
+    document.getElementById('userOrdersDisplay').textContent = user.totalOrders;
+
+    const tierConf = User.getTierConfig(user.tier);
+    document.getElementById('userTierDisplay').textContent = tierConf.label;
+    document.getElementById('userTierIcon').textContent = tierConf.icon;
+    document.getElementById('userDiscountDisplay').textContent = tierConf.discount;
+    document.getElementById('userDeliveryDisplay').textContent = user.tier === 'gold' ? 'GRATUIT' : '10 RON';
+
+    // Progress bar
+    let pct, label, note;
+    if (user.tier === 'bronze') {
+      pct = Math.min(100, (user.points / 500) * 100);
+      label = `Progres spre Silver 🥈`;
+      note = `Mai ai nevoie de ${Math.max(0, 500 - user.points)} puncte pentru Silver`;
+    } else if (user.tier === 'silver') {
+      pct = Math.min(100, ((user.points - 500) / 500) * 100);
+      label = `Progres spre Gold 🥇`;
+      note = `Mai ai nevoie de ${Math.max(0, 1000 - user.points)} puncte pentru Gold`;
+    } else {
+      pct = 100;
+      label = 'Nivel maxim atins! 🥇';
+      note = 'Felicitări! Ești membru Gold – cel mai înalt nivel de loialitate.';
+    }
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = label;
+    document.getElementById('progressPct').textContent = Math.round(pct) + '%';
+    document.getElementById('progressNote').textContent = note;
+
+    // Highlight tier card
+    ['tierBronze','tierSilver','tierGold'].forEach(id => document.getElementById(id).classList.remove('active'));
+    const tierMap = { bronze: 'tierBronze', silver: 'tierSilver', gold: 'tierGold' };
+    if (tierMap[user.tier]) document.getElementById(tierMap[user.tier]).classList.add('active');
+  }
+
+  function toggleFaq(btn) {
+    const content = btn.nextElementSibling;
+    const arrow = btn.querySelector('.faq-arrow');
+    const isOpen = content.style.display !== 'none';
+    content.style.display = isOpen ? 'none' : 'block';
+    arrow.textContent = isOpen ? '+' : '−';
+    arrow.style.transform = isOpen ? 'rotate(0)' : 'rotate(180deg)';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = User.get();
+    if (user) renderDashboard();
+  });
+</script>
+</body>
+</html>
